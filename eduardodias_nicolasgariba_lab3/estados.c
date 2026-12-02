@@ -86,15 +86,6 @@ static void tx_percentual(uint16_t permil)
 	UART_TxString("%");
 }
 
-// Mostra o alvo no terminal, ex.: "Alvo: horario 80.0%"
-static void mostra_alvo(void)
-{
-	UART_TxString("Alvo: ");
-	UART_TxString(alvo.sentido == 0 ? "horario " : "anti-horario ");
-	tx_percentual(alvo.duty);
-	UART_TxString("\r\n");
-}
-
 // Um passo da rampa: aproxima a velocidade aplicada do alvo sem ultrapassa-lo e atualiza o PWM
 // Como o valor tem sinal, inverter o sentido faz a velocidade descer ate 0 e subir no outro sentido.
 // Se o alvo esta no sentido oposto, a meta enquanto isso e exatamente 0: o sentido so troca
@@ -197,7 +188,6 @@ void Estados_Tecla(char c)
 			if(c == 'h' || c == 'a')
 			{
 				alvo.sentido = (c == 'h') ? 0 : 1;
-				mostra_alvo();
 				estado = EST_TERM_VELOCIDADE;
 				mostra_pergunta();
 				return;
@@ -208,7 +198,6 @@ void Estados_Tecla(char c)
 			if(duty_da_tecla(c) != 0)
 			{
 				alvo.duty = duty_da_tecla(c);
-				mostra_alvo();
 				estado = EST_TERM_ATIVO;
 				mostra_pergunta();
 				return;
@@ -219,14 +208,12 @@ void Estados_Tecla(char c)
 			if(c == 'h' || c == 'a')
 			{
 				alvo.sentido = (c == 'h') ? 0 : 1;
-				mostra_alvo();
 				mostra_pergunta();
 				return;
 			}
 			if(duty_da_tecla(c) != 0)
 			{
 				alvo.duty = duty_da_tecla(c);
-				mostra_alvo();
 				mostra_pergunta();
 				return;
 			}
