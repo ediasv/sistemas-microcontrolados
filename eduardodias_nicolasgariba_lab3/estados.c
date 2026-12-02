@@ -96,11 +96,18 @@ static void mostra_alvo(void)
 }
 
 // Um passo da rampa: aproxima a velocidade aplicada do alvo sem ultrapassa-lo e atualiza o PWM
-// Como o valor tem sinal, inverter o sentido faz a velocidade descer ate 0 e subir no outro sentido
+// Como o valor tem sinal, inverter o sentido faz a velocidade descer ate 0 e subir no outro sentido.
+// Se o alvo esta no sentido oposto, a meta enquanto isso e exatamente 0: o sentido so troca
+// depois de a velocidade aplicada chegar a zero (nunca pula de um sentido para o outro)
 static void rampa_passo(void)
 {
 	int16_t alvo_com_sinal = (alvo.sentido == 0) ? (int16_t)alvo.duty : (int16_t)(-(int16_t)alvo.duty);
 	int16_t novo = aplicado;
+
+	if((aplicado > 0 && alvo_com_sinal < 0) || (aplicado < 0 && alvo_com_sinal > 0))
+	{
+		alvo_com_sinal = 0; //sentido oposto: primeiro desce ate zero
+	}
 
 	if(novo < alvo_com_sinal)
 	{
