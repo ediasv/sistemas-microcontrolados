@@ -124,13 +124,6 @@ static void rampa_passo(void)
 	{
 		aplicado = novo;
 		PWM_Definir((aplicado < 0) ? 1 : 0, (uint16_t)((aplicado < 0) ? -aplicado : aplicado));
-
-		if(estado == EST_TERM_ATIVO) //TESTE-RAMPA: mostra cada passo para conferir o tempo da rampa
-		{
-			UART_TxString("Aplicado: ");
-			tx_percentual((uint16_t)((aplicado < 0) ? -aplicado : aplicado));
-			UART_TxString("\r\n");
-		}
 	}
 }
 
@@ -268,13 +261,24 @@ void Estados_Evento100ms(void)
 
 // -------------------------------------------------------------------------------
 // Funcao Estados_Evento1s
-// No modo potenciometro, mostra o alvo no terminal uma vez por segundo
+// Com o motor ligado (modo terminal ou potenciometro), mostra uma vez por segundo
+// a velocidade realmente aplicada e o sentido de rotacao
 // Parametro de entrada: Nao tem
 // Parametro de saida: Nao tem
 void Estados_Evento1s(void)
 {
-	if(estado == EST_POTENCIOMETRO)
+	if(estado == EST_POTENCIOMETRO || estado == EST_TERM_ATIVO)
 	{
-		mostra_alvo();
+		UART_TxString("Velocidade: ");
+		tx_percentual((uint16_t)((aplicado < 0) ? -aplicado : aplicado));
+		if(aplicado == 0)
+		{
+			UART_TxString(" (parado)");
+		}
+		else
+		{
+			UART_TxString(aplicado > 0 ? " - horario" : " - anti-horario");
+		}
+		UART_TxString("\r\n");
 	}
 }
