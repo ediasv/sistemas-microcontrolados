@@ -43,6 +43,12 @@ static alvo_t alvo = {0, 0};
 #define ADC_ZONA_MORTA    40    //+-40 contagens (~2%) em torno do centro valem 0%: o ruido do ADC nao gera alvo
 #define DUTY_MAXIMO       999   //99,9%
 
+//Rampa: a cada 100 ms a velocidade aplicada se aproxima do alvo em ate 5 pontos percentuais
+#define RAMPA_PASSO       50    //5,0% em decimos de por cento: 0% -> 50% leva 10 passos = 1 s
+
+//Velocidade realmente aplicada ao PWM, com sinal: positivo = horario, negativo = anti-horario
+static int16_t aplicado = 0;
+
 // Converte a tecla de velocidade em duty (decimos de por cento). Devolve 0 se nao for tecla de velocidade
 static uint16_t duty_da_tecla(char c)
 {
@@ -71,15 +77,54 @@ static alvo_t alvo_do_potenciometro(uint16_t adc)
 	return a;
 }
 
+// Envia um percentual em decimos de por cento, ex.: 800 -> "80.0%"
+static void tx_percentual(uint16_t permil)
+{
+	UART_TxUint(permil / 10);
+	UART_TxString(".");
+	UART_TxUint(permil % 10);
+	UART_TxString("%");
+}
+
 // Mostra o alvo no terminal, ex.: "Alvo: horario 80.0%"
 static void mostra_alvo(void)
 {
 	UART_TxString("Alvo: ");
 	UART_TxString(alvo.sentido == 0 ? "horario " : "anti-horario ");
-	UART_TxUint(alvo.duty / 10);
-	UART_TxString(".");
-	UART_TxUint(alvo.duty % 10);
-	UART_TxString("%\r\n");
+	tx_percentual(alvo.duty);
+	UART_TxString("\r\n");
+}
+
+// Um passo da rampa: aproxima a velocidade aplicada do alvo sem ultrapassa-lo e atualiza o PWM
+// Como o valor tem sinal, inverter o sentido faz a velocidade descer ate 0 e subir no outro sentido
+static void rampa_passo(void)
+{
+	int16_t alvo_com_sinal = (alvo.sentido == 0) ? (int16_t)alvo.duty : (int16_t)(-(int16_t)alvo.duty);
+	int16_t novo = aplicado;
+
+	if(novo < alvo_com_sinal)
+	{
+		novo += RAMPA_PASSO;
+		if(novo > alvo_com_sinal) { novo = alvo_com_sinal; }
+	}
+	else if(novo > alvo_com_sinal)
+	{
+		novo -= RAMPA_PASSO;
+		if(novo < alvo_com_sinal) { novo = alvo_com_sinal; }
+	}
+
+	if(novo != aplicado)
+	{
+		aplicado = novo;
+		PWM_Definir((aplicado < 0) ? 1 : 0, (uint16_t)((aplicado < 0) ? -aplicado : aplicado));
+
+		if(estado == EST_TERM_ATIVO) //TESTE-RAMPA: mostra cada passo para conferir o tempo da rampa
+		{
+			UART_TxString("Aplicado: ");
+			tx_percentual((uint16_t)((aplicado < 0) ? -aplicado : aplicado));
+			UART_TxString("\r\n");
+		}
+	}
 }
 
 static void mostra_pergunta(void)
@@ -102,7 +147,7 @@ static void mostra_pergunta(void)
 			UART_TxString("Motor ligado. Troque o sentido ('h'/'a') ou a velocidade ('5'-'9','0'). 's' para parar.\r\n");
 			break;
 		case EST_POTENCIOMETRO:
-			UART_TxString("Modo potenciometro: alvo mostrado a cada 1 s (motor ainda parado). 's' para voltar.\r\n");
+			UART_TxString("Modo potenciometro: gire o potenciometro para controlar o motor. 's' para parar.\r\n");
 			break;
 	}
 }
@@ -115,6 +160,7 @@ static void mostra_pergunta(void)
 void Estados_Reinicia(void)
 {
 	alvo.duty = 0;
+	aplicado = 0;                 //'s' para na hora, sem rampa
 	PWM_Definir(alvo.sentido, 0); //0%: desabilita o L293 e sem pulsos
 	estado = EST_AGUARDA_INICIO;
 	mostra_pergunta();
@@ -163,7 +209,6 @@ void Estados_Tecla(char c)
 			{
 				alvo.duty = duty_da_tecla(c);
 				mostra_alvo();
-				PWM_Definir(alvo.sentido, alvo.duty);
 				estado = EST_TERM_ATIVO;
 				mostra_pergunta();
 				return;
@@ -175,7 +220,6 @@ void Estados_Tecla(char c)
 			{
 				alvo.sentido = (c == 'h') ? 0 : 1;
 				mostra_alvo();
-				PWM_Definir(alvo.sentido, alvo.duty);
 				mostra_pergunta();
 				return;
 			}
@@ -183,7 +227,6 @@ void Estados_Tecla(char c)
 			{
 				alvo.duty = duty_da_tecla(c);
 				mostra_alvo();
-				PWM_Definir(alvo.sentido, alvo.duty);
 				mostra_pergunta();
 				return;
 			}
@@ -200,7 +243,7 @@ void Estados_Tecla(char c)
 
 // -------------------------------------------------------------------------------
 // Funcao Estados_Evento100ms
-// No modo potenciometro, le o ADC e atualiza o alvo (por enquanto o motor nao e acionado)
+// No modo potenciometro, le o ADC e atualiza o alvo; nos modos com motor ligado, executa um passo da rampa
 // Parametro de entrada: Nao tem
 // Parametro de saida: Nao tem
 void Estados_Evento100ms(void)
@@ -208,6 +251,11 @@ void Estados_Evento100ms(void)
 	if(estado == EST_POTENCIOMETRO)
 	{
 		alvo = alvo_do_potenciometro(ADC_Leitura());
+	}
+
+	if(estado == EST_POTENCIOMETRO || estado == EST_TERM_ATIVO)
+	{
+		rampa_passo();
 	}
 }
 
