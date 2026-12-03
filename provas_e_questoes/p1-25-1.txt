@@ -1,0 +1,20 @@
+1 - Trecho com código assembly
+LDR, STR, MOVT e MOV 
+Na prova ele inverteu a ordem do MOVT e do MOV, fazendo primeiro o MOVT e posteriormente o MOV.
+Lembrar também que é possível fazer o STRB e o LDRB ou STRH e LDRH.
+Na prova tinha um STRB.
+
+2 - Cálculo do timer e se precisava ou não do prescale. A frequencia de clock era a mesma da tiva. 
+Falava para calcular também o dutycicle.
+
+3 - Teclado matricial.
+Inicializava as linhas com nível alto e inicializava apenas uma coluna (a coluna 3,  6, 9, #) com nível lógico baixo. Ao final era lido o endereço 0xD. Qual tecla foi pressionada?
+Lembrar que começa de baixo pra cima, então começou em #963 -> 1101, 0 é a tecla pressionada, ou seja, 6.
+
+4 - UART, dava o gráfico e falava para dizer o valor enviado e se foi utilizado ou não a paridade (ímpar ou par)
+
+5 - Transformar assembly em C
+No código tinha um BGE. 
+
+6 - Interrupção
+Trecho de código de uma interrupção (dava para ver os registradores envolvidos) e perguntava se a interrupção tinha acontecido ou estava acontecendo. Perguntava sobre o endereço lido no registrador de interrupções (não faço ideia)

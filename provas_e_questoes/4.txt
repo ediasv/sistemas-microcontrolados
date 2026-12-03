@@ -1,0 +1,31 @@
+23/2
+Prova micro
+
+Primeira questão assembly:
+Ele dava um código e 4 endereços na memória RAM, na qual tinha uns números. Assim, ele pedia os valores em cada uma dessas posições de memória no final da execução do código.
+Tinha duas instruções mais difíceis: STRB e LSL. De resto, era só LDR, STR, AND …
+
+Segunda questão: Duas afirmações. A primeira dizia que pipeline era uma técnica exclusiva da TIVA. A segunda falava que o pipeline da tiva era dividido em BUSCAR, DECODIFICAR e EXECUTAR.
+Então tinhas umas alternativas do tipo ambas verdadeiras, primeira é falsa e segunda é verdadeira…
+
+Terceira questão: 
+A) ele dava um clock 32 MHz. Então ele pedia o tempo de cada clock; quantos tempo dava pra contar com um timer de 16 bits; e quanto tempo dava pra contar com um tiver de 16 bits com pre-scaler.
+B) ele dava um tempo de 201ms e só um TIMER A, e perguntava se dava pra contar com 16 bits, 16 bits + prescaler, ou com 32 bits.
+C) era pedido qual valor que precisava pra colocar nos registradores de carga e prescaler pra contar até 201ms.
+
+Quarta questão:
+Ele dava um código assembly mais ou menos assim
+
+func_a 
+  CMP R0,R0
+  BGT fim
+  MOV R0,R1
+fim BX LR
+
+Ele pedia o equivalente em C, e também perguntava o que o código fazia.
+
+Quinta questão:
+Era sobre conversão analógica/digital de temperatura. Ele falava que -30 graus era equivalente a 0v, e -60 graus era 3v. Também ele dizia que a resolução do conversor era de 2^12 bits. Então ele perguntava quantos volts era equivalente a 6 graus, e também qual era a leitura feita pelo microcontrolador.
+
+Sexta questão:
+Dava um código em ASSEMBLY que tinha uma função que verificava se um botao tava apertado (retorno 0) ou não(retorno 1). Também tinha uma função que acendia um led (1) e apagava(0). Entao ele falava que o código tinha que acender o led quando pressionava o botão, e apagar o led quando soltava. Assim, tinha que encontrar erros no código.

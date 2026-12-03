@@ -1,0 +1,37 @@
+06/12/2023
+Prova de terça:
+
+--Primeira questão:
+Ele dava 4 endereços de memória e o conteúdo deles (em hexa).
+Aí tinha um código que já fazendo alterações nos valores dos endereços, e no final ele pedia o conteúdo dos endereços dnv.
+
+
+--Segunda questão:
+Falar o que é interrupção e interrupções aninhadas.
+
+
+--Terceira questão:
+Dava um clock e um tempo lá, pedia pra calcular pra ver se o temporizador podia ser de 16, 16 com prescalar ou 32.
+Em seguida pedia pra calcular, caso necessário, o valor do prescalar.
+
+
+
+--Quarta questão:
+Dava uma função em assembly e pedia pra fazer o equivalente em C
+
+
+
+--Quinta questão:
+Conversor AD/DA. Dava duas temperaturas e o equivalente em tensão e pedia a tensão, e o valor decimal (analógico) dessa tensão, de uma outra temperatura.
+
+
+
+--Sexta questão:
+Tinha um código, parecido com o do exemplo do slide de gpio (do leds e do botão lá)
+, e pedia pra achar e arrumar erros no código.
+
+
+
+--Setima questão:
+Dava um gráfico de borda (subidas e descidas) da comunicação UART e tinham várias alternativas que você precisava analisar. 
+Casos do tipo, considerar a mensagem com paridade par ou impar, sem paridade, com 1 ou 2 bit stop.
