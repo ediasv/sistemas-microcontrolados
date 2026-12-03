@@ -1,0 +1,22 @@
+25/01
+
+registrando aqui pras gerações posteriores
+
+prova 2025/1:
+1 - dava uma sequência de comandos assembly e 4 espaços de memória com conteúdo inicial neles, pedia pra dizer qual é o conteúdo final daqueles espaços de memória no fim do programa
+
+2 - dava o código de uma rotina de tratamento de interrupção de um timer (de 32 bits) feito pra gerar um sinal PWM, o valor do clock do sistema, o período do PWM e o duty cycle desejado, pedia pra calcular o valor que seria colocado no registrador de contagem do timer quando o PWM tava em alta e em baixa
+
+3 - considerando o algoritmo de varredura de um teclado matricial, ele dava qual coluna tava selecionada e o valor que foi lido no barramento de dados das linhas, pedia pra dizer qual tecla tinha sido pressionada e justificar
+
+4 - considerando uma situação de um sensor de proximidade IR com o range de 0,2V-2,7V, correspondendo a 5cm-65cm respectivamente, pedia pra calcular quantos volts equivalia a 20cm, e qual o valor obtido pelo conversor AD de 12 bits (lembrando que a TIVA opera em 0V-3,3V)
+
+5 - dava um código de uma rotina em assembly e pedia pra converter em C seguindo a convenção AAPCS, e explicar o que a função fazia
+
+6 - dava uma onda de bits em comunicação UART e uma lista de possibilidades do que aqueles bits poderiam significar (valor 0x5B - 7 bits - paridade ímpar - 2 stop bits, etc.), tinha que assinalar quais eram condizentes com o protocolo UART
+
+7 - uma questão de V ou F com afirmativas sobre o próprio microcontrolador, as falsas tinha que justificar. se não me falha a memória, as afirmativas eram:
+a) ele permite interrupções aninhadas, com uma de menor prioridade podendo interromper uma de maior prioridade
+b) a memória de dados começa em 0x00000000 e de programa começa em 0x20000000
+c) quando ocorre uma interrupção, ele empilha todos os registradores (R0-R15)
+d) as interrupções são sempre tratadas em ordem de chegada

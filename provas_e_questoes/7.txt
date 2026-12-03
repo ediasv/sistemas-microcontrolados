@@ -1,0 +1,19 @@
+**Prova Terça**
+1- Da um código assembly, 4 posições da RAM com um valor, pede pra preencher o valor que vai estar escrito na RAM após a execução do código, as operações mais "complexas" que ele utilizou foi LSL e STRB;
+
+2- O que é pipeline? Nomeie e explique cada um dos estágios do pipeline do Cortex-M4;
+
+3- Fornece um código em C, onde pede pra corrigir os erros presentes para o funcionamento correto, relacionado a temporizador. Nesse exercício é necessário verificar se a quantidade de bits do temporizador esta correta, se usa 16 bits mais o prescaler de 8 ou de 32 bits, etc;
+
+4- Fornece um código em assembly e pede para corrigi-lo, envolveu as Portas N de output e a J de input.
+
+5- a) Converta o seguinte código assembly em C:
+func_a CMP R0, R1
+               BLT label1
+               MOV R0, R1
+label1    BX LR
+b) Explique o que a subrotina func_a faz
+
+6- Conversor AD 12 bits com tensão linear medida entre 0 e 2,4V. Sendo 0V equivalente a -30ºC e 2,4V a 60ºC. Para 6ºC determine: a) Valor de tensão lido b) Valor em decimal da conversão analógica-digital correspondente.
+
+7- Dada uma forma de onda gerada no terminal Tx de uma UART. Assinale com 'x' as situações que podem resultar nessa forma de onda

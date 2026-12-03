@@ -1,0 +1,46 @@
+1 - Trecho de código em assembly. Precisava saber os valores que ficariam na memória no pós execução.
+Instruções principais: LSR (shift direita), STR (escrever na memo), LDR (carga memo e carga de constante). OR (bit a bit), AND (bit a bit)
+LDR R0, =0x0F6
+MOV R1, 0x1D
+AND R0, R0, R1
+LDR R2, =0x20000004
+STR R0, [R2]
+PUSH {R0}
+....
+POP {R0}
+BX LR
+
+b- perguntava o que acontecia com o R13 (registrador de pilha) após ser executado a linha "PUSH{R0}", sendo que inicialmente R13 tinha o valor 0x20000000. Lembrando que o valor cresce enquanto a pilha decresce.
+
+2 - Interrupções na TIVA e perguntava sobre o que acontecia na pilha de execução e qual o papel do NVIC na interrupção.
+
+3 - Conversor DA - AD
+Exercicio sobre drones. Quando estava a 0,2m de um obstáculo a tensão lida era de 0,1V.
+Quando estava a 1,2m a tensão era de 1,8V. Pedia para calcular a distância quando o valor lido no conversor fosse de 1500.
+
+**Lembrar que a tensão máxima é 3,3V, logo, 3,3V equivale a 4095 (Faixa de operação entre 0 - 4095 sendo 12 bits usados para leitura)
+3,3v - 4095
+x - 1500
+
+Acho a tensão, depois é só aplicar e achar a distância.
+
+4 - Motor de passo. Passo completo -> 4096.
+Precisava calcular os valores dos registradores para o timer. O timer era de 5ms.
+Aqui só precisa aplicar a fórmula e achar os valores para contagem e prescale.
+
+b) Escrever a função que, dado um número de voltas x, movimenta o motor a quantidade de voltas necessárias. Precisava chamar a função com o timer calculado acima (5ms) no acionamento das bobinas. O exercício pedia também para inicializar os PORTS necessários.
+
+5 - Código em C para converter para assembly.
+int funcAO(int a, int b){
+    if(a > b)
+        return a+b;
+    return a - b;
+}
+
+6 - Explicar sobre o funcionamento do UART. Fios envolvidos, nomes dos fios, modos de operação.
+
+7 - Verdadeiro e falso:
+Pilha de execução (F) Falava sobre prioridades de execução
+Começo das memórias de programa e de memória RAM (F)
+GPIO servem para entrada e saída
+Display LCD precisa de inicialização
