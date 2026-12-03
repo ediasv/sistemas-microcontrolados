@@ -27,7 +27,6 @@ void Timer_DescartaEventos(void);
 
 extern volatile uint32_t tempo_ms; //ms desde a inicializacao (timer.c)
 
-//Nada e transmitido antes deste tempo apos o reset; sem isso o terminal recebe lixo
 #define ESPERA_INICIAL_MS 2000
 
 int main(void)
